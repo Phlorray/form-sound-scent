@@ -1,0 +1,15 @@
+node_modules/
+.netlify/
+dist/
+.cache/
+*.log
+.env*
+.DS_Store
+Thumbs.db
+review/
+__pycache__/
+# Optional tools from the Three.js distribution, unused by the runtime.
+vendor/three/addons/controls/
+vendor/three/addons/libs/
+vendor/three/addons/loaders/
+vendor/three/MESHOPT-LICENSE

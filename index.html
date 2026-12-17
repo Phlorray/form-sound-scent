@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN" data-project="gallery-nocturne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#101b25">
+<title>色声香 · Form Sound Scent</title>
+<link rel="icon" href="./assets/sign.svg">
+<link rel="stylesheet" href="./src/style.css">
+<link rel="modulepreload" href="./vendor/three/three.core.js">
+<link rel="preload" href="./assets/face/relief.bin" as="fetch" crossorigin>
+<link rel="preload" href="./assets/face/fictional-faces.png" as="image" crossorigin>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body class="art-title">
+<main id="room" aria-label="色声香，沉浸式展厅" tabindex="0"></main>
+<div id="load"><img alt="色声香" src="./assets/sign.svg"><span>FORM &nbsp; SOUND &nbsp; SCENT</span><i></i></div>
+<div id="controls">
+<header>
+<button id="brand" title="展览介绍" aria-label="色声香 · 展览介绍"><b>色声香</b><img src="./assets/sign.svg" alt="色声香"><span>FORM SOUND SCENT</span></button>
+<div class="actions">
+<button id="audio" class="capsule" aria-label="开启声音" aria-pressed="false"><i class="eq"><b></b><b></b><b></b><b></b><b></b></i><span>开启声音</span></button>
+<button id="prefs" class="circle" aria-expanded="false" aria-controls="settings"><svg viewBox="0 0 24 24"><path d="M10 2h4l.6 2.6 2 .9L19 4.2l2.6 3.5-1.8 2.1v3.9l1.8 2.5-2.6 3.5-2.4-1.2-2 .9L14 22h-4l-.6-2.6-2-.9L5 19.7l-2.6-3.5 1.8-2.5V9.8L2.4 7.7 5 4.2l2.4 1.3 2-.9Z"/><circle cx="12" cy="12" r="3.7"/></svg></button>
+<button id="lang" class="circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5q7 3 14 0M5 17.5q7-3 14 0"/></svg></button>
+<button id="intro" class="circle" aria-label="关于与操作" title="关于与操作"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg></button>
+<button id="full" class="circle" aria-label="全屏" title="全屏 F"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+<button id="hide" class="circle" aria-label="隐藏界面" title="隐藏界面 H"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M9 5.8q7-2 13 6.2a22 22 0 0 1-3.2 3.7M6 7a23 23 0 0 0-4 5q6 9 14 5.5"/><path d="M9.8 9.8a3.1 3.1 0 0 0 4.4 4.4"/></svg></button>
+</div>
+</header>
+<div id="tip" role="status"></div>
+<div id="credit" hidden></div>
+<footer>
+<button id="tour" class="rail" aria-pressed="false"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 1v4M16 27v4M1 16h4m22 0h4"/><path id="glyph" d="M13 10.8l8 5.2-8 5.2Z" fill="currentColor" stroke-width=".6"/></svg><span></span></button>
+<nav>
+<button data-view="0"><svg viewBox="0 0 32 32"><path d="M3 7q13 7 26 0v18q-13-7-26 0zM16 5v6m0 10v6"/><path fill="currentColor" stroke="none" d="M16 12l3 4-3 4-3-4z"/></svg><span></span></button>
+<button data-view="1"><svg viewBox="0 0 32 32"><path d="M16 3C3 3 5 20 10 25Q16 33 22 25C27 20 29 3 16 3ZM8 13q5-2 7 1l-1 5h3m1-5q2-3 6-1m-11 9h6M16 3v6"/></svg><span></span></button>
+<button data-view="2"><svg viewBox="0 0 32 32"><path d="M2 17c7 0 7-13 14-13s6 13 14 13M2 17c9 0 7 10 14 10s7-10 14-10M3 17c12-3 14 5 26 0M6 17Q21 4 27 17"/></svg><span></span></button>
+<button data-view="3"><svg viewBox="0 0 32 32"><path d="M16 27Q4 15 16 3Q28 15 16 27ZM16 27Q3 26 3 11Q16 15 16 27Q16 15 29 11Q29 26 16 27Z"/></svg><span></span></button>
+</nav>
+<button class="rail" id="mix" aria-expanded="false" aria-controls="palette"><i class="orb"></i><span id="selection"></span><svg viewBox="0 0 20 20"><path d="M5 12l5-5 5 5"/></svg></button>
+</footer>
+<section id="palette" class="sheet" hidden>
+<div class="head"><h2 data-t="palette"></h2><button class="close"></button></div>
+<div id="choices"><button data-k="0"><i></i><span></span></button><button data-k="1"><i></i><span></span></button><button data-k="2"><i></i><span></span></button><button data-k="3"><i></i><span></span></button></div>
+<button id="blend" aria-pressed="false"><span data-t="blend"></span><i></i></button>
+<div id="blendarea" hidden>
+<div id="pair"><div id="ratio"></div><input type="range" id="fraction" min="0" max="100" value="50"></div>
+<div id="chart" hidden><svg viewBox="0 0 300 200" id="radar"></svg></div>
+</div>
+<div class="volume"><label for="level" data-t="volume"></label><input id="level" type="range" min="0" max="100" value="68"><output for="level">68</output></div>
+<div class="notes"><span data-t="mainNotes"></span><div id="recipe"></div></div>
+</section>
+<section id="settings" class="sheet" aria-labelledby="settingsTitle" hidden>
+<div class="head"><h2 id="settingsTitle" data-t="settings"></h2><button class="close"></button></div>
+<div class="prefrow"><span data-t="font"></span><div class="segments"><button data-art="false" data-t="editorial"></button><button data-art="true" data-t="signature"></button></div></div>
+<button class="prefrow toggle" role="switch" data-opt="rig"><span data-t="rig"></span><i></i></button>
+<button class="prefrow toggle" role="switch" data-opt="wall"><span data-t="wall"></span><i></i></button>
+<button class="prefrow toggle" role="switch" data-opt="reader"><span data-t="reader"></span><i></i></button>
+<button class="prefrow toggle" role="switch" data-opt="sensor"><span data-t="sensor"></span><i></i></button>
+<button class="prefrow toggle" role="switch" data-opt="burst"><span data-t="burst"></span><i></i></button>
+<div class="prefrow"><span data-t="channels"></span><div class="segments"><button data-vials="8">8</button><button data-vials="12">12</button><button data-vials="16">16</button></div></div>
+<div class="settingsFoot"><button id="defaults" data-t="defaults"></button><button id="wallview" data-t="wallview"></button></div>
+</section>
+<section id="about" class="sheet" hidden>
+<div class="head"><h2 data-t="about"></h2><button class="close"></button></div>
+<p data-t="intro"></p><p data-t="help"></p><p class="desktop" data-t="keys"></p>
+<p data-t="restore"></p><small data-t="simulation"></small>
+</section>
+</div>
+<div id="notice" role="status"></div>
+<noscript>请开启 JavaScript 访问展厅。</noscript>
+<script type="module" src="./src/main.js"></script>
+</body></html>
